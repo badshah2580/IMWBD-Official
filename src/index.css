@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #0e1215;
+    --bg-surface-1: #151a1e;
+    --bg-surface-2: #1b2127;
+    --bg-surface-3: #232a31;
+    --accent: #00b7ba;
+    --gold: #f5b50a;
+    --text-primary: #e9edf0;
+    --text-muted: #8b959d;
+  }
+
+  html {
+    background-color: #0e1215;
+    color: #e9edf0;
+    font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Outfit", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

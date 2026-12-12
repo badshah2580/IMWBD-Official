@@ -1,0 +1,6 @@
+{
+  "name": "IMWBD",
+  "description": "Watch and download movies, TV series, and anime from IMWBD in a fast, standalone app experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
