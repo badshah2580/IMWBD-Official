@@ -565,32 +565,44 @@ async function getHomeData(): Promise<HomeResponse> {
       );
     }
 
-    const slTrackIdx = homeHtmlText.indexOf('class="sl-track"');
+    const heroStart =
+      homeHtmlText.indexOf('class="hero-slider"') !== -1
+        ? homeHtmlText.indexOf('class="hero-slider"')
+        : homeHtmlText.indexOf('class="sl-track"');
     const slEndIdx = featStart !== -1 ? featStart : homeHtmlText.length;
-    if (slTrackIdx !== -1) {
-      const slChunk = homeHtmlText.slice(slTrackIdx, slEndIdx);
-      const slideRegex = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+    if (heroStart !== -1) {
+      const slChunk = homeHtmlText.slice(heroStart, slEndIdx);
+      const slideRegex = /<div\s+class="slide"[^>]*>\s*<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<\/div>/gi;
+      const legacySlideRegex = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+      const activeRegex = slChunk.includes('class="slide"') ? slideRegex : legacySlideRegex;
       let sm: RegExpExecArray | null;
-      while ((sm = slideRegex.exec(slChunk)) !== null) {
+      while ((sm = activeRegex.exec(slChunk)) !== null) {
         const href = sanitizeUrl(sm[1]);
         const inner = sm[2];
-        const bgMatch = inner.match(/url\(['"]?([^'")]+)['"]?\)/i) || inner.match(/<img[^>]+src="([^"]+)"/i);
+        const imgMatch =
+          inner.match(/<img[^>]+src="([^"]+)"/i) ||
+          inner.match(/<img[^>]+data-src="([^"]+)"/i) ||
+          inner.match(/url\(['"]?([^'")]+)['"]?\)/i);
+        const typeBadge = stripTags(inner.match(/<em>([\s\S]*?)<\/em>/i)?.[1] || '').toUpperCase();
         const titleMatch = inner.match(/<b>([\s\S]*?)<\/b>/i);
+        const yearSpan = stripTags(inner.match(/<div\s+class="cap">[\s\S]*?<span>([\s\S]*?)<\/span>/i)?.[1] || '');
         const title = titleMatch ? stripTags(titleMatch[1]) : '';
         if (!href || !title) continue;
         const meta = extractTitleMeta(title);
         const wpMatch = allWp.find((w) => w.web_url?.replace(/\/$/, '') === href.replace(/\/$/, ''));
+        const slideImg = sanitizeUrl(imgMatch ? imgMatch[1] : '');
+        const isSeries = typeBadge === 'SERIES' || href.includes('/tvshows/');
         slider.push({
           id: wpMatch?.id || 0,
-          type: href.includes('/tvshows/') ? 'tvshows' : 'movies',
+          type: isSeries ? 'tvshows' : 'movies',
           anime: wpMatch?.anime || false,
           title,
-          poster: wpMatch?.poster || sanitizeUrl(bgMatch ? bgMatch[1] : ''),
-          backdrop: sanitizeUrl(bgMatch ? bgMatch[1] : '') || wpMatch?.poster || '',
-          year: meta.year,
+          poster: wpMatch?.poster || slideImg,
+          backdrop: slideImg || wpMatch?.poster || '',
+          year: yearSpan.match(/\b(19\d{2}|20\d{2})\b/)?.[1] || meta.year,
           rating: wpMatch?.rating || '',
-          quality: meta.quality || 'WEB-DL',
-          language: meta.language,
+          quality: wpMatch?.quality || meta.quality || 'WEB-DL',
+          language: wpMatch?.language || meta.language,
           soon: false,
           date: wpMatch?.date || '',
           web_url: href,
@@ -602,7 +614,7 @@ async function getHomeData(): Promise<HomeResponse> {
   }
 
   if (featured.length === 0) featured = movies.slice(0, 10);
-  if (slider.length === 0) slider = featured.slice(0, 5).map((item) => ({ ...item, backdrop: item.poster }));
+  if (slider.length === 0) slider = featured.slice(0, 5).map((item) => ({ ...item, backdrop: item.backdrop || item.poster }));
   if (updates.length === 0) {
     updates = [...movies, ...series]
       .sort((a, b) => b.date.localeCompare(a.date))
@@ -632,7 +644,7 @@ async function getHomeData(): Promise<HomeResponse> {
           : c;
       });
     const result: HomeResponse = {
-      slider,
+      slider: enrich(slider),
       featured: enrich(featured),
       movies: enrich(movies),
       series: enrich(series),
@@ -1412,6 +1424,10 @@ async function startServer() {
     } catch {
       return res.status(502).json({ error: 'Unable to submit review right now.' });
     }
+  });
+
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
   });
 
   if (process.env.NODE_ENV !== 'production') {

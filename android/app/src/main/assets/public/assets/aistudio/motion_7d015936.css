@@ -1,0 +1,142 @@
+/* IMWBD motion and polish layer. Everything animated is behind html.mo (set by JS when motion is on and the visitor has not asked for reduced motion). */
+
+/* ---------- typography ---------- */
+.ff body{font-family:"Inter",Roboto,-apple-system,"Segoe UI",Arial,sans-serif}
+.ff h1,.ff h2,.ff h3,.ff h4,.ff .logo,.ff .ft .brand,.ff .lh,.ff .slide .cap b{font-family:"Sora","Inter",sans-serif;letter-spacing:-.01em}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar-thumb:hover{background:var(--red)}
+
+/* ---------- top bars ---------- */
+.nprog{position:fixed;top:0;left:0;height:3px;width:0;z-index:1001;background:linear-gradient(90deg,var(--red),#ff7a45);box-shadow:0 0 12px var(--red);opacity:0;transition:width 8s cubic-bezier(.1,.7,.2,1),opacity .3s}
+.nprog.go{opacity:1;width:85%}
+.rprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--red),var(--gold));pointer-events:none}
+
+/* ---------- header ---------- */
+header{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s}
+header.sc{box-shadow:0 10px 30px rgba(0,0,0,.45);background:rgba(17,21,25,.92)}
+header.hid{transform:translateY(-100%)}
+nav li a{position:relative}
+nav li a:after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+nav li a:hover:after,nav li.current-menu-item a:after{transform:scaleX(1)}
+.logo img{transition:filter .25s}@media(hover:hover){.logo:hover img{filter:brightness(1.15) drop-shadow(0 0 10px color-mix(in srgb,var(--red) 45%,transparent))}}
+
+/* ---------- image loading: shimmer then fade ---------- */
+.p,.shp,.shot,.slide,.pph,.li .t{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.05) 50%,transparent 70%);background-size:100% 100%}
+.p.ok,.shp.ok,.shot.ok,.slide.ok,.pph.ok,.li .t.ok{background-image:none}
+.mo .p img,.mo .shp img,.mo .shot img,.mo .slide img,.mo .pph img,.mo .li .t img{opacity:0;transition:opacity .4s,transform .5s}
+.mo img.ld{opacity:1!important}
+
+/* ---------- scroll reveal ---------- */
+.mo .rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.mo .rv.in{opacity:1;transform:none}
+
+/* ---------- cards ---------- */
+.c .p{transform-style:preserve-3d}
+.mo .c:hover .p{transform:translateY(-6px) perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 0 1px color-mix(in srgb,var(--red) 60%,transparent),0 0 28px color-mix(in srgb,var(--red) 25%,transparent)}
+.c:hover .p img{transform:scale(1.07)}
+.p:before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.18),transparent 55%);opacity:0;transition:opacity .3s}
+.c:hover .p:before{opacity:1}
+.c h3 .tt{transition:color .2s}.c:hover h3 .tt{color:#fff}
+.c:hover h3 .ti{color:var(--red)}
+.p .play{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 60%,transparent)}
+@media(hover:hover){.mo .c:hover .p .play{animation:pulse 1.6s ease-out 2}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+
+/* ---------- slider ---------- */
+.slide img{transition:opacity .4s,transform 6s cubic-bezier(.2,.8,.2,1)!important}
+@media(hover:hover){.slide:hover img{transform:scale(1.1)}}
+.slide .cap{transform:translateY(6px);transition:transform .35s}
+.slide:hover .cap{transform:none}
+.slide em{box-shadow:0 4px 14px color-mix(in srgb,var(--red) 45%,transparent)}
+.dots i{position:relative;overflow:hidden}
+
+/* ---------- section heads ---------- */
+.mo h2:before,.mo .simh h4:before{transform-origin:50% 100%;animation:bar .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bar{from{transform:scaleY(0)}}
+.hd a{position:relative;overflow:hidden}
+.hd a .ic{transition:transform .25s}.hd a:hover .ic{transform:translateX(3px)}
+
+/* ---------- single page hero entrance ---------- */
+.mo .sh .shp{animation:popIn .7s cubic-bezier(.2,.8,.2,1) both}
+.mo .sh>div:last-child>*{animation:upIn .6s cubic-bezier(.2,.8,.2,1) both}
+.mo .sh>div:last-child>*:nth-child(2){animation-delay:.08s}
+.mo .sh>div:last-child>*:nth-child(3){animation-delay:.16s}
+.mo .sh>div:last-child>*:nth-child(4){animation-delay:.24s}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(10px)}}
+@keyframes upIn{from{opacity:0;transform:translateY(14px)}}
+.shp{view-transition-name:poster}
+.chip{transition:background .2s,transform .2s}.chip:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.chip.rate b{font-variant-numeric:tabular-nums}
+
+/* ---------- buttons: shine and ripple ---------- */
+.btn,.dl,.srv button,.share a,.share button,.contact,.car-btn{position:relative;overflow:hidden}.sl-btn{overflow:hidden}
+.btn.pri:after,.dl:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.pri:hover:after,.dl:hover:after{left:130%}
+.btn:active,.dl:active,.srv button:active{transform:scale(.97)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.dl .ic{transition:transform .25s}.dl:hover .ic{animation:bob .8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+
+/* ---------- tabs: sliding ink + panel fade ---------- */
+.stabs{position:relative}
+.stabs.has-ink .on{border-color:transparent}
+.stabs .ink{position:absolute;bottom:0;left:0;height:2px;border-radius:2px;background:var(--red);box-shadow:0 0 10px var(--red);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)}
+.mo .tp.on{animation:upIn .4s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- cast, info, links ---------- */
+.ppl li{transition:background .2s,padding .2s}
+.ppl li:hover{background:rgba(255,255,255,.03);padding-left:8px}
+.pph img{transition:transform .4s}.ppl li:hover .pph img{transform:scale(1.08)}
+.otl{transition:border-color .2s,transform .2s}.otl:hover{border-color:color-mix(in srgb,var(--red) 50%,var(--line));transform:translateY(-2px)}
+.lt tr td:first-child{box-shadow:inset 0 0 0 transparent;transition:box-shadow .2s}
+.lt tr:hover td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.shot{cursor:zoom-in;position:relative}
+.shot:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;transition:opacity .25s}
+.shot:hover:after{opacity:1}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:1002;background:rgba(5,7,9,.94);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:92vw;max-height:84vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.7);transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.lb.open img{transform:none}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(20,24,28,.8);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:background .2s}
+.lb button:hover{background:var(--red)}
+.lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%;margin-top:-24px}.lb .nx{right:18px;top:50%;margin-top:-24px}
+.lb .ct{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:var(--mut);font-size:13px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:1003;transform:translate(-50%,20px);background:var(--s3);border:1px solid var(--line);color:#fff;padding:11px 18px;border-radius:30px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.share button{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#fff;border-radius:7px;border:0;cursor:pointer;background:#3a444c;transition:.2s}
+.share button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+
+/* ---------- floating back-to-top with progress ring ---------- */
+.top{position:fixed!important;right:20px!important;bottom:20px!important;top:auto!important;z-index:70;background:conic-gradient(var(--red) calc(var(--p,0)*1turn),var(--s3) 0)!important;border:0!important;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
+.top:before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--s2)}
+.top .ic{position:relative}
+.top.show{opacity:1;visibility:visible;transform:none}
+.top:hover{transform:translateY(-3px)}
+
+/* ---------- mobile download button ---------- */
+.fab{position:fixed;left:50%;bottom:18px;z-index:69;transform:translate(-50%,90px);display:none;align-items:center;gap:8px;padding:13px 24px;border-radius:40px;background:var(--red);color:#fff;font-weight:700;box-shadow:0 12px 30px color-mix(in srgb,var(--red) 50%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fab.show{transform:translate(-50%,0)}
+@media(max-width:720px){.fab{display:inline-flex}}
+
+/* ---------- page transitions (Chrome/Edge; other browsers just load normally) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .25s ease both}
+::view-transition-new(root){animation:vtIn .35s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(poster){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes vtOut{to{opacity:0;transform:scale(.985)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- accessibility ---------- */
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@view-transition{navigation:none}
+}
+
+/* carousel cards never slide up while scrolling sideways */
+.mo .row.car .rv,.mo .row.car > .c{opacity:1!important;transform:none!important;transition-property:box-shadow,border-color!important}
+.slides{overflow-y:hidden;overscroll-behavior-x:contain}

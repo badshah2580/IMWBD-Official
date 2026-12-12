@@ -1,0 +1,17 @@
+{
+	"appId": "com.imwbd.app",
+	"appName": "IMWBD",
+	"webDir": "dist",
+	"plugins": {
+		"CapacitorHttp": {
+			"enabled": true
+		},
+		"SystemBars": {
+			"style": "DARK"
+		}
+	},
+	"android": {
+		"backgroundColor": "#0e1215",
+		"allowMixedContent": false
+	}
+}

@@ -204,6 +204,16 @@ export const DetailsView: React.FC<DetailsViewProps> = ({
     }
   };
 
+  const openExternalUrl = (url: string) => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
   const handleDownloadTap = (link: DownloadLink) => {
     const isDirect = /\.(mp4|mkv|zip|avi)(\?.*)?$/i.test(link.url);
     if (isDirect) {
@@ -215,7 +225,7 @@ export const DetailsView: React.FC<DetailsViewProps> = ({
       a.click();
       document.body.removeChild(a);
     } else {
-      window.open(link.url, '_blank', 'noopener,noreferrer');
+      openExternalUrl(link.url);
     }
   };
 
@@ -496,7 +506,7 @@ export const DetailsView: React.FC<DetailsViewProps> = ({
                     type="button"
                     onClick={() => {
                       if (item.trailer_embed) setShowTrailer(true);
-                      else if (item.trailer) window.open(item.trailer, '_blank', 'noopener,noreferrer');
+                      else if (item.trailer) openExternalUrl(item.trailer);
                     }}
                     className="inline-flex items-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#1b2127] border border-white/[0.1] text-sm font-medium text-[#e9edf0] hover:border-[#00b7ba] cursor-pointer whitespace-nowrap"
                   >

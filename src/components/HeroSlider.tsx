@@ -34,7 +34,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ items, onSelect }) => {
       onMouseLeave={() => setPaused(false)}
       aria-label="Featured spotlight"
     >
-      <div className="relative aspect-[16/10] sm:aspect-[16/8] lg:aspect-[21/8] w-full overflow-hidden">
+      <div className="relative aspect-[16/9] sm:aspect-[16/8] lg:aspect-[16/7] max-h-[460px] w-full overflow-hidden">
         {heroImage ? (
           <img
             key={heroImage}
